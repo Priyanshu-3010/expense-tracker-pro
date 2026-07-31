@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Pro | Dashboard</title>
+
+    <!-- Google Fonts (optional, senior devs often use system font stack + one accent font) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet (to be built in the next step) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- ============================================
+             SIDEBAR: Primary navigation for the app
+        ============================================= -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand">
+                <span class="sidebar__logo">💰</span>
+                <h1 class="sidebar__title">Expense<span>Tracker</span></h1>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="Primary navigation">
+                <ul class="nav__list">
+                    <li class="nav__item nav__item--active">
+                        <a href="#" class="nav__link">
+                            <span class="nav__icon">📊</span>
+                            <span class="nav__text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#" class="nav__link">
+                            <span class="nav__icon">💸</span>
+                            <span class="nav__text">Transactions</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#" class="nav__link">
+                            <span class="nav__icon">📈</span>
+                            <span class="nav__text">Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#" class="nav__link">
+                            <span class="nav__icon">🎯</span>
+                            <span class="nav__text">Budgets</span>
+                        </a>
+                    </li>
+                    <!-- <li class="nav__item">
+                        <a href="nav_link">
+                            <span class="nav__icon">📝</span>
+                            <span class="nav__text">Menu</span>
+                        </a>
+                    </li> -->
+                    <li class="nav__item">
+                        <a href="#" class="nav__link">
+                            <span class="nav__icon">⚙️</span>
+                            <span class="nav__text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar__footer">
+                <a href="#" class="nav__link">
+                    <span class="nav__icon">🚪</span>
+                    <span class="nav__text">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ============================================
+             MAIN CONTENT: Everything except the sidebar
+        ============================================= -->
+        <div class="main-content">
+
+            <!-- ============================================
+                 TOP NAVBAR: Search, notifications, profile
+            ============================================= -->
+            <header class="topbar">
+                <button class="topbar__menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+                    ☰
+                </button>
+
+                <div class="topbar__search">
+                    <label for="searchInput" class="sr-only">Search transactions</label>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="topbar__search-input"
+                        placeholder="Search transactions..."
+                    >
+                </div>
+
+                <div class="topbar__actions">
+                    <button class="topbar__icon-btn" aria-label="Notifications">
+                        🔔
+                    </button>
+
+                    <div class="topbar__profile">
+                        <img
+                            src="https://api.dicebear.com/7.x/initials/svg?seed=Priyanshu"
+                            alt="User profile picture"
+                            class="topbar__avatar"
+                        >
+                        <span class="topbar__username">Priyanshu</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ============================================
+                 DASHBOARD BODY: Scrollable content area
+            ============================================= -->
+            <main class="dashboard">
+
+                <!-- WELCOME SECTION -->
+                <section class="welcome-section" aria-labelledby="welcomeHeading">
+                    <div class="welcome-section__text">
+                        <h2 id="welcomeHeading" class="welcome-section__heading">
+                            Welcome back, Priyanshu Shekhawat 👋
+                        </h2>
+                        <p class="welcome-section__subtext" id="currentDate">
+                            Here's what's happening with your money today.
+                        </p>
+                    </div>
+                    <button class="btn btn--primary welcome-section__cta">
+                        + Add Transaction
+                    </button>
+                </section>
+
+                <!-- SUMMARY CARDS -->
+                <section class="summary-cards" aria-label="Financial summary">
+
+                    <article class="summary-card summary-card--balance">
+                        <div class="summary-card__icon">💼</div>
+                        <div class="summary-card__info">
+                            <p class="summary-card__label">Total Balance</p>
+                            <p class="summary-card__value" id="totalBalance">₹0.00</p>
+                        </div>
+                    </article>
+
+                    <article class="summary-card summary-card--income">
+                        <div class="summary-card__icon">📥</div>
+                        <div class="summary-card__info">
+                            <p class="summary-card__label">Total Income</p>
+                            <p class="summary-card__value" id="totalIncome">₹0.00</p>
+                        </div>
+                    </article>
+
+                    <article class="summary-card summary-card--expense">
+                        <div class="summary-card__icon">📤</div>
+                        <div class="summary-card__info">
+                            <p class="summary-card__label">Total Expense</p>
+                            <p class="summary-card__value" id="totalExpense">₹0.00</p>
+                        </div>
+                    </article>
+
+                    <article class="summary-card summary-card--transactions">
+                        <div class="summary-card__icon">🧾</div>
+                        <div class="summary-card__info">
+                            <p class="summary-card__label">Transactions</p>
+                            <p class="summary-card__value" id="totalTransactions">0</p>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- CONTENT GRID: Recent Transactions + Quick Actions -->
+                <div class="dashboard__grid">
+
+                    <!-- RECENT TRANSACTIONS -->
+                    <section class="recent-transactions" aria-labelledby="recentTxnHeading">
+                        <div class="section-header">
+                            <h3 id="recentTxnHeading" class="section-header__title">Recent Transactions</h3>
+                            <a href="#" class="section-header__link">View All</a>
+                        </div>
+
+                        <div class="recent-transactions__list" id="transactionsList">
+                            <!-- Empty state -->
+                            <div class="empty-state">
+                                <span class="empty-state__icon">📭</span>
+                                <p class="empty-state__title">No transactions yet</p>
+                                <p class="empty-state__subtext">
+                                    Start by adding your first income or expense.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- QUICK ACTIONS -->
+                    <section class="quick-actions" aria-labelledby="quickActionsHeading">
+                        <div class="section-header">
+                            <h3 id="quickActionsHeading" class="section-header__title">Quick Actions</h3>
+                        </div>
+
+                        <div class="quick-actions__list">
+                            <button class="quick-action-btn quick-action-btn--income">
+                                <span class="quick-action-btn__icon">➕</span>
+                                <span class="quick-action-btn__text">Add Income</span>
+                            </button>
+
+                            <button class="quick-action-btn quick-action-btn--expense">
+                                <span class="quick-action-btn__icon">➖</span>
+                                <span class="quick-action-btn__text">Add Expense</span>
+                            </button>
+
+                            <button class="quick-action-btn quick-action-btn--report">
+                                <span class="quick-action-btn__icon">📄</span>
+                                <span class="quick-action-btn__text">Generate Report</span>
+                            </button>
+
+                            <button class="quick-action-btn quick-action-btn--budget">
+                                <span class="quick-action-btn__icon">🎯</span>
+                                <span class="quick-action-btn__text">Set Budget</span>
+                            </button>
+                        </div>
+                    </section>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript (to be built later) -->
+    <script src="app.js" defer></script>
+</body>
+</html>
